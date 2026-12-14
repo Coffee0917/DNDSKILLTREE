@@ -45,6 +45,7 @@
     /* Skill Node Styling */
     .tree-node {
       position: absolute;
+      touch-action: none;
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
@@ -137,64 +138,64 @@
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
   <!-- TOP NAVIGATION & SP HUD -->
-  <header class="flex-none bg-[#0b1120] border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-40">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 flex-none">
+  <header class="flex-none bg-[#0b1120] border-b border-slate-800 px-2.5 sm:px-3 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 z-40">
+    <div class="flex items-center gap-2 min-w-0 order-1">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 flex-none">
         <i data-lucide="git-branch" class="w-4 h-4 text-slate-950"></i>
       </div>
       <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <h1 class="font-fantasy text-sm sm:text-base font-bold text-amber-400 tracking-wide truncate">STPBR V2.1 Skill Tree</h1>
-          <span id="dmModePill" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/50">DM Dev Mode</span>
+        <div class="flex items-center gap-1.5">
+          <h1 class="font-fantasy text-xs sm:text-base font-bold text-amber-400 tracking-wide truncate">STPBR V2.1<span class="hidden sm:inline"> Skill Tree</span></h1>
+          <span id="dmModePill" class="hidden text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/50">DM</span>
         </div>
         <div class="text-[11px] text-slate-400 hidden md:block">D&amp;D Custom Houserules Progression Tracker</div>
       </div>
     </div>
 
-    <!-- VIEW TABS -->
-    <nav class="flex items-center bg-slate-900/90 p-1 rounded-lg border border-slate-800 gap-1" role="tablist">
-      <button id="tabMain" class="view-tab px-2.5 py-1 rounded-md text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500 text-slate-950" data-view="main">
-        <i data-lucide="network" class="w-3.5 h-3.5"></i><span>Main Tree</span>
+    <!-- VIEW TABS (Scrollable row on mobile so nothing clips) -->
+    <nav class="order-3 xl:order-2 w-full xl:w-auto flex items-center justify-between sm:justify-start bg-slate-900/90 p-1 rounded-lg border border-slate-800 gap-1 overflow-x-auto" role="tablist">
+      <button id="tabMain" class="view-tab flex-1 sm:flex-none justify-center whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 bg-amber-500 text-slate-950" data-view="main">
+        <i data-lucide="network" class="w-3.5 h-3.5 flex-none"></i><span>Main</span><span class="hidden sm:inline">Tree</span>
       </button>
-      <button id="tabMisc" class="view-tab px-2.5 py-1 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800" data-view="misc">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Misc. Trees</span>
+      <button id="tabMisc" class="view-tab flex-1 sm:flex-none justify-center whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 text-slate-300 hover:bg-slate-800" data-view="misc">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 flex-none"></i><span>Misc.</span>
       </button>
-      <button id="tabSubclass" class="view-tab px-2.5 py-1 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800" data-view="subclass">
-        <i data-lucide="shield" class="w-3.5 h-3.5"></i><span>Subclasses</span>
+      <button id="tabSubclass" class="view-tab flex-1 sm:flex-none justify-center whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 text-slate-300 hover:bg-slate-800" data-view="subclass">
+        <i data-lucide="shield" class="w-3.5 h-3.5 flex-none"></i><span>Subclass</span>
       </button>
-      <button id="tabSummary" class="view-tab px-2.5 py-1 rounded-md text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800" data-view="summary">
-        <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i><span>Summary</span>
-        <span id="summaryCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">0</span>
+      <button id="tabSummary" class="view-tab flex-1 sm:flex-none justify-center whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 text-slate-300 hover:bg-slate-800" data-view="summary">
+        <i data-lucide="clipboard-list" class="w-3.5 h-3.5 flex-none"></i><span>Summary</span>
+        <span id="summaryCountBadge" class="px-1.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">0</span>
       </button>
     </nav>
 
     <!-- LIVE SP COUNTER & QUICK ACTIONS -->
-    <div class="flex items-center gap-2">
-      <div class="flex items-center gap-3 bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1">
+    <div class="order-2 xl:order-3 flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 bg-slate-900 border border-slate-700/80 rounded-lg px-2 sm:px-3 py-1">
         <div class="text-center">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400">Remaining SP</div>
-          <div id="hudSpRemain" class="text-sm font-extrabold text-emerald-400 leading-tight">10</div>
+          <div class="text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-400">SP</div>
+          <div id="hudSpRemain" class="text-xs sm:text-sm font-extrabold text-emerald-400 leading-tight">10</div>
         </div>
-        <div class="h-6 w-px bg-slate-700"></div>
+        <div class="h-5 w-px bg-slate-700 hidden sm:block"></div>
         <div class="text-center hidden sm:block">
           <div class="text-[9px] uppercase tracking-wider text-slate-400">Spent / Total</div>
           <div id="hudSpRatio" class="text-xs font-semibold text-slate-200 leading-tight">0 / 10</div>
         </div>
-        <div class="h-6 w-px bg-slate-700 hidden sm:block"></div>
+        <div class="h-5 w-px bg-slate-700 hidden sm:block"></div>
         <div class="text-center hidden sm:block">
           <div class="text-[9px] uppercase tracking-wider text-slate-400">Level</div>
           <div id="hudLevel" class="text-xs font-bold text-amber-300 leading-tight">1</div>
         </div>
       </div>
 
-      <button id="btnBuildsModal" title="Save / Load Builds" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+      <button id="btnBuildsModal" title="Save / Load Builds" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
         <i data-lucide="save" class="w-3.5 h-3.5 text-cyan-400"></i><span class="hidden lg:inline">Builds</span>
       </button>
-      <button id="btnToggleDM" title="Toggle Admin / DM Dev Tools" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-xs font-medium text-amber-300 flex items-center gap-1.5 transition">
+      <button id="btnToggleDM" title="Toggle Admin / DM Dev Tools" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/50 text-xs font-medium text-amber-300 flex items-center gap-1.5 transition">
         <i data-lucide="wrench" class="w-3.5 h-3.5"></i><span class="hidden lg:inline">DM Tools</span>
       </button>
-      <button id="btnToggleLeft" title="Toggle Character Panel" class="lg:hidden p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
-        <i data-lucide="sliders" class="w-4 h-4"></i>
+      <button id="btnToggleLeft" title="Character Stats & SP" class="lg:hidden p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300">
+        <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
       </button>
     </div>
   </header>
@@ -228,8 +229,15 @@
   <!-- MAIN WORKSPACE -->
   <div class="flex-1 flex min-h-0 relative overflow-hidden">
 
+    <!-- MOBILE DRAWER BACKDROP -->
+    <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[1px] z-30 lg:hidden"></div>
+
     <!-- LEFT SIDEBAR: CHARACTER CONFIG & LIVE STATS -->
-    <aside id="leftSidebar" class="w-64 flex-none bg-[#0c1322] border-r border-slate-800 flex flex-col min-h-0 overflow-y-auto hidden lg:flex z-30 transition-all">
+    <aside id="leftSidebar" class="w-72 max-w-[85vw] lg:w-64 flex-none bg-[#0c1322] border-r border-slate-800 flex flex-col min-h-0 overflow-y-auto hidden lg:flex z-40 lg:z-30 transition-all">
+      <div class="lg:hidden flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-900/95 sticky top-0 z-10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Character &amp; Stats</span>
+        <button id="btnCloseMobileLeft" class="px-2 py-1 rounded bg-slate-800 text-xs text-slate-200 font-semibold">Close ✕</button>
+      </div>
       <div class="p-3 space-y-3">
 
         <!-- Character Identity -->
@@ -355,7 +363,7 @@
             <span id="searchCount" class="text-[10px] text-amber-400 font-semibold"></span>
           </div>
 
-          <div class="pointer-events-auto flex items-center gap-1.5 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg p-1 shadow-lg">
+          <div class="pointer-events-auto hidden md:flex items-center gap-1.5 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg p-1 shadow-lg">
             <button id="btnHudToggleLeft" class="px-2 py-1 hover:bg-slate-800 rounded text-[10px] font-semibold text-slate-300 flex items-center gap-1" title="Toggle Stats Panel">
               <i data-lucide="panel-left" class="w-3.5 h-3.5 text-cyan-400"></i><span class="hidden sm:inline">Stats</span>
             </button>
@@ -380,18 +388,18 @@
         </div>
 
         <!-- Floating Bottom-Right Zoom & Fit Controls -->
-        <div class="absolute bottom-3 right-3 pointer-events-none z-20">
-          <div class="pointer-events-auto flex items-center bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg p-1 gap-1 shadow-lg">
+        <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 pointer-events-none z-20">
+          <div class="pointer-events-auto flex items-center bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg p-1 gap-0.5 sm:gap-1 shadow-lg">
             <button id="btnZoomOut" class="p-1 hover:bg-slate-800 rounded text-slate-300" title="Zoom Out"><i data-lucide="zoom-out" class="w-3.5 h-3.5"></i></button>
-            <span id="zoomLabel" class="text-[10px] font-mono text-slate-300 w-9 text-center">75%</span>
+            <span id="zoomLabel" class="text-[10px] font-mono text-slate-300 w-8 sm:w-9 text-center">75%</span>
             <button id="btnZoomIn" class="p-1 hover:bg-slate-800 rounded text-slate-300" title="Zoom In"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
-            <button id="btnFitTree" class="px-2 py-1 hover:bg-slate-800 rounded text-[10px] font-semibold text-cyan-300" title="Fit Entire Tree">Fit All</button>
-            <button id="btnCenterStart" class="px-2 py-1 hover:bg-slate-800 rounded text-[10px] font-semibold text-amber-300" title="Center on Start">Center</button>
+            <button id="btnFitTree" class="px-1.5 sm:px-2 py-1 hover:bg-slate-800 rounded text-[10px] font-semibold text-cyan-300 whitespace-nowrap" title="Fit Entire Tree">Fit</button>
+            <button id="btnCenterStart" class="px-1.5 sm:px-2 py-1 hover:bg-slate-800 rounded text-[10px] font-semibold text-amber-300 whitespace-nowrap" title="Center on Start">Center</button>
           </div>
         </div>
 
         <!-- Pan/Zoom Viewport -->
-        <div id="treeViewport" class="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing relative">
+        <div id="treeViewport" class="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing relative" style="touch-action: none;">
           <div id="treeWorld" class="absolute top-0 left-0 origin-top-left" style="width: 1px; height: 1px;">
             <svg id="treeSvg" class="overflow-visible pointer-events-none" style="position:absolute; left:0; top:0; width:1px; height:1px;"></svg>
             <div id="treeNodesLayer"></div>
@@ -457,7 +465,11 @@
     </main>
 
     <!-- RIGHT INSPECTOR / DM NODE EDITOR -->
-    <aside id="rightInspector" class="w-72 flex-none bg-[#0c1322] border-l border-slate-800 flex flex-col min-h-0 overflow-y-auto hidden md:flex z-30 transition-all">
+    <aside id="rightInspector" class="w-72 max-w-[85vw] flex-none bg-[#0c1322] border-l border-slate-800 flex flex-col min-h-0 overflow-y-auto hidden md:flex z-40 md:z-30 transition-all">
+      <div class="md:hidden flex items-center justify-between px-3 py-2 border-b border-slate-800 bg-slate-900/90 sticky top-0 z-10">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Node Inspector</span>
+        <button id="btnCloseMobileInspector" class="px-2 py-1 rounded bg-slate-800 text-xs text-slate-200 font-semibold">Close ✕</button>
+      </div>
       <div id="inspectorBody" class="p-4 space-y-3 text-xs">
         <div class="text-center py-10 text-slate-500 space-y-2">
           <i data-lucide="mouse-pointer-click" class="w-8 h-8 mx-auto opacity-50"></i>
@@ -1234,19 +1246,21 @@
           el.appendChild(pBadge);
         }
 
-        el.addEventListener('mousedown', (ev) => {
-          ev.stopPropagation();
-          if (ui.dmMode) {
+        el.addEventListener('pointerdown', (ev) => {
+          if (ui.dmMode && ev.isPrimary) {
+            ev.stopPropagation();
             ui.dragNodeId = n.id;
             ui.dragStartX = ev.clientX;
             ui.dragStartY = ev.clientY;
             ui.nodeStartX = n.x;
             ui.nodeStartY = n.y;
+            ui.didDrag = false;
           }
         });
 
         el.addEventListener('click', (ev) => {
           ev.stopPropagation();
+          if (ui.didDrag) { ui.didDrag = false; return; }
           ui.selectedNodeId = n.id;
           ui.selectedSubNode = null;
           if (!ui.dmMode && ev.shiftKey) {
@@ -1254,6 +1268,13 @@
           } else {
             renderMainTree();
             renderInspector();
+            if (window.innerWidth < 768) {
+              const rsb = document.getElementById('rightInspector');
+              const bd = document.getElementById('mobileDrawerBackdrop');
+              rsb.classList.remove('hidden', '!hidden');
+              rsb.classList.add('flex', 'fixed', 'inset-y-0', 'right-0', 'shadow-2xl');
+              if (bd) bd.classList.remove('hidden');
+            }
           }
         });
 
@@ -2040,7 +2061,7 @@
         document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`).classList.toggle('hidden', v !== view);
         const tab = document.querySelector(`.view-tab[data-view="${v}"]`);
         if (tab) {
-          tab.className = `view-tab px-2.5 py-1 rounded-md text-xs font-semibold transition flex items-center gap-1.5 ${
+          tab.className = `view-tab flex-1 sm:flex-none justify-center whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 ${
             v === view ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'
           }`;
         }
@@ -2130,34 +2151,103 @@
 
       // Pan & Zoom on Main Tree Canvas
       const vp = document.getElementById('treeViewport');
-      vp.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        ui.isPanning = true;
-        ui.dragStartX = e.clientX - ui.panX;
-        ui.dragStartY = e.clientY - ui.panY;
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let pinchMidWorldX = 0;
+      let pinchMidWorldY = 0;
+      let pointerDownClientX = 0;
+      let pointerDownClientY = 0;
+
+      function getPinchMetrics() {
+        const pts = Array.from(activePointers.values());
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        return {
+          dist: Math.hypot(dx, dy),
+          midX: (pts[0].x + pts[1].x) / 2,
+          midY: (pts[0].y + pts[1].y) / 2,
+        };
+      }
+
+      vp.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          ui.isPanning = true;
+          ui.didDrag = false;
+          pointerDownClientX = e.clientX;
+          pointerDownClientY = e.clientY;
+          ui.dragStartX = e.clientX - ui.panX;
+          ui.dragStartY = e.clientY - ui.panY;
+        } else if (activePointers.size === 2) {
+          // Switch from 1-finger pan to 2-finger pinch-to-zoom
+          ui.isPanning = false;
+          ui.dragNodeId = null;
+          ui.didDrag = true;
+          const rect = vp.getBoundingClientRect();
+          const { dist, midX, midY } = getPinchMetrics();
+          pinchStartDist = Math.max(10, dist);
+          pinchStartZoom = ui.zoom;
+          // Lock the world coordinate under the pinch midpoint
+          pinchMidWorldX = (midX - rect.left - ui.panX) / ui.zoom;
+          pinchMidWorldY = (midY - rect.top - ui.panY) / ui.zoom;
+        }
       });
-      window.addEventListener('mousemove', (e) => {
-        if (ui.dragNodeId && ui.dmMode) {
+
+      window.addEventListener('pointermove', (e) => {
+        if (ui.dragNodeId && ui.dmMode && activePointers.size <= 1) {
           const n = getMainNode(ui.dragNodeId);
           if (n) {
+            if (Math.hypot(e.clientX - ui.dragStartX, e.clientY - ui.dragStartY) > 5) ui.didDrag = true;
             n.x = Math.round(ui.nodeStartX + (e.clientX - ui.dragStartX) / ui.zoom);
             n.y = Math.round(ui.nodeStartY + (e.clientY - ui.dragStartY) / ui.zoom);
             renderMainTree();
           }
           return;
         }
-        if (!ui.isPanning) return;
-        ui.panX = e.clientX - ui.dragStartX;
-        ui.panY = e.clientY - ui.dragStartY;
-        applyWorldTransform();
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const rect = vp.getBoundingClientRect();
+          const { dist, midX, midY } = getPinchMetrics();
+          const newZoom = Math.min(2.0, Math.max(0.16, pinchStartZoom * (dist / pinchStartDist)));
+          ui.zoom = newZoom;
+          // Keep the pinch midpoint anchored under the user's fingers
+          ui.panX = (midX - rect.left) - pinchMidWorldX * newZoom;
+          ui.panY = (midY - rect.top) - pinchMidWorldY * newZoom;
+          applyWorldTransform();
+        } else if (activePointers.size === 1 && ui.isPanning) {
+          if (Math.hypot(e.clientX - pointerDownClientX, e.clientY - pointerDownClientY) > 6) {
+            ui.didDrag = true;
+          }
+          ui.panX = e.clientX - ui.dragStartX;
+          ui.panY = e.clientY - ui.dragStartY;
+          applyWorldTransform();
+        }
       });
-      window.addEventListener('mouseup', () => {
+
+      function handlePointerEnd(e) {
         if (ui.dragNodeId) {
           persistCustomTree();
           ui.dragNodeId = null;
         }
-        ui.isPanning = false;
-      });
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 1) {
+          // Smoothly hand off back to 1-finger pan without jumping
+          const rem = Array.from(activePointers.values())[0];
+          ui.isPanning = true;
+          ui.dragStartX = rem.x - ui.panX;
+          ui.dragStartY = rem.y - ui.panY;
+        } else if (activePointers.size === 0) {
+          ui.isPanning = false;
+        }
+      }
+      window.addEventListener('pointerup', handlePointerEnd);
+      window.addEventListener('pointercancel', handlePointerEnd);
+
       vp.addEventListener('wheel', (e) => {
         e.preventDefault();
         const rect = vp.getBoundingClientRect();
@@ -2204,6 +2294,15 @@
       }
       document.getElementById('btnHudToggleLeft').addEventListener('click', () => togglePanel(leftSb, 'lg:flex'));
       document.getElementById('btnToggleRight').addEventListener('click', () => togglePanel(rightSb, 'md:flex'));
+      const btnCloseMobInsp = document.getElementById('btnCloseMobileInspector');
+      if (btnCloseMobInsp) {
+        btnCloseMobInsp.addEventListener('click', () => {
+          rightSb.classList.add('hidden');
+          rightSb.classList.remove('flex', 'fixed', 'inset-y-0', 'right-0', 'top-14', 'bottom-0', 'shadow-2xl');
+          const bd = document.getElementById('mobileDrawerBackdrop');
+          if (bd) bd.classList.add('hidden');
+        });
+      }
       document.getElementById('btnFocusCanvas').addEventListener('click', () => {
         const leftVisible = getComputedStyle(leftSb).display !== 'none';
         const rightVisible = getComputedStyle(rightSb).display !== 'none';
@@ -2360,13 +2459,31 @@
         if (dialogCallback) dialogCallback(document.getElementById('dialogInput').value);
       });
 
-      // Mobile Left Drawer toggle
+      // Mobile Left & Right Overlay Drawer helpers (never squish the canvas on phones)
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      function closeMobileDrawers() {
+        if (window.innerWidth < 1024) {
+          leftSb.classList.add('hidden');
+          leftSb.classList.remove('flex', 'fixed', 'inset-y-0', 'left-0', 'shadow-2xl');
+        }
+        if (window.innerWidth < 768) {
+          rightSb.classList.add('hidden');
+          rightSb.classList.remove('flex', 'fixed', 'inset-y-0', 'right-0', 'top-14', 'bottom-0', 'shadow-2xl');
+        }
+        if (backdrop) backdrop.classList.add('hidden');
+      }
+      if (backdrop) backdrop.addEventListener('click', closeMobileDrawers);
+      const btnCloseMobLeft = document.getElementById('btnCloseMobileLeft');
+      if (btnCloseMobLeft) btnCloseMobLeft.addEventListener('click', closeMobileDrawers);
+
       document.getElementById('btnToggleLeft').addEventListener('click', () => {
-        const ls = document.getElementById('leftSidebar');
-        ls.classList.toggle('hidden');
-        ls.classList.toggle('fixed');
-        ls.classList.toggle('inset-y-12');
-        ls.classList.toggle('left-0');
+        const isOpen = !leftSb.classList.contains('hidden') && leftSb.classList.contains('fixed');
+        closeMobileDrawers();
+        if (!isOpen) {
+          leftSb.classList.remove('hidden', '!hidden');
+          leftSb.classList.add('flex', 'fixed', 'inset-y-0', 'left-0', 'shadow-2xl');
+          if (backdrop) backdrop.classList.remove('hidden');
+        }
       });
 
       // Initial render & center
